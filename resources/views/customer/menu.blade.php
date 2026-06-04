@@ -27,9 +27,8 @@
 {{-- Produk --}}
 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="product-grid">
     @foreach($products as $product)
-    <div class="product-card bg-white rounded-xl shadow p-4 cursor-pointer hover:shadow-md transition"
-        data-category="{{ $product->category_id }}"
-        onclick="addToCart({{ $product->id }}, '{{ $product->name }}', {{ $product->price }})">
+    <div class="product-card bg-white rounded-xl shadow p-4 hover:shadow-md transition"
+    data-category="{{ $product->category_id }}">
         
         <div class="bg-orange-100 rounded-lg h-32 flex items-center justify-center mb-3">
             @if($product->image)
@@ -41,11 +40,14 @@
 
         <h3 class="font-semibold text-gray-800 text-sm">{{ $product->name }}</h3>
         <p class="text-orange-500 font-bold text-sm mt-1">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
-        <p class="text-gray-400 text-xs mt-1">Stok: {{ $product->stock }}</p>
-
-        <button class="w-full mt-3 bg-orange-500 text-white py-1.5 rounded-lg text-sm hover:bg-orange-600 transition">
+        @guest
+           <button onclick="addToCart({{ $product->id }}, '{{ $product->name }}', {{ $product->price }})"
+            class="w-full mt-3 bg-orange-500 text-white py-1.5 rounded-lg text-sm hover:bg-orange-600 transition">
             + Tambah
-        </button>
+            </button>
+        @else
+    {{-- Admin & Kasir: tidak ada tombol sama sekali --}}
+@endguest
     </div>
     @endforeach
 </div>
